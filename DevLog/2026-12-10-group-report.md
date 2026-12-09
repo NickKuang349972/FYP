@@ -63,35 +63,50 @@ The room is meant to read as one sealed box: a single 12 × 16 m floor, walls on
 
 The plan for this period was to close the counter-attack loop and to make the berserk phase a real second stage. Both are now playable end to end in the team's URP project.
 
-- **Counter-attack loop** — every missile the boss launches drops an energy payload where it left the aircraft. The payload is a plain rigidbody, so my teammate's black hole simply absorbs it: no custom magnet logic on my side. Picking it up adds one charge to the player's inventory, and the charge can be fired back as a homing missile worth 25 % of the boss's maximum health.
-- **Pulse wave** — a second pickup, dropped once per berserk cycle. It expands from the player, damages the boss and detonates every incoming missile it sweeps through.
-- **Berserk phase reworked** — three strafes in a row, then a four-missile salvo, then the pulse battery drop. The salvo is staggered by 0.15 s per missile so the four do not detonate each other on the pylon. Counter-attack missiles do no damage while the boss is berserk, so the second stage cannot be skipped with four consecutive shots; only the pulse wave hurts it.
-- **Missile prefab split** — the same prefab was being used for the missiles hanging on the aircraft, the dropped pickups and the player's reflected missiles, which meant the pylon missiles fell off at scene start. They are now three separate roles: a bare model for the pylons, a dynamic rigidbody for the pickup, and a launch-time assembly for the reflected missile. When the four pylon missiles are spent, all four are re-instantiated on their original hardpoints after a 0.8 s reload delay.
-- **Audio** — an event-driven audio component. The machine gun uses one continuous clip per strafe rather than one shot per bullet, and the boss raises an explicit "firing stopped" event so the clip fades out instead of being cut.
-- **URP migration** — the boss, its scripts and prefabs now live in the team's Universal Render Pipeline project. Built-in particle materials had to be rebuilt for URP.
-
-### Screenshots
+Everything below builds on the strafing run finished last period: the boss locks an aim line, projects a warning rectangle on the ground for 0.7 s, then walks the burst up from the ground to the player.
 
 ![Ground warning zone before a strafe](images/01-telegraph.png)
 *The red rectangle is projected on the ground 0.7 s before the burst starts; the aircraft is already diving.*
 
-![Tracers during a strafe](images/02-strafe.png)
-*A burst in progress — short tracers from both muzzles walking up the locked line towards the player.*
+### Counter-attack loop
+
+Every missile the boss launches drops an energy payload where it left the aircraft.
 
 ![The boss launching a missile](images/03-missile-launch.png)
 *A missile leaving the pylon, with the energy payload it drops falling beside it.*
 
+The payload is a plain rigidbody, so my teammate's black hole simply absorbs it — no custom magnet logic on my side.
+
 ![The black hole absorbing a payload](images/04-absorb.png)
 *My teammate's absorb system takes the payload, and the inventory count goes up.*
+
+Picking it up adds one charge to the player's inventory, and the charge can be fired back as a homing missile worth 25 % of the boss's maximum health.
 
 ![Reflected missiles returning to the boss](images/05-counterattack.png)
 *Counter-attack: the payload launched back, each hit worth 25 % of the boss's health.*
 
+### Berserk phase
+
+At 50 % health the boss does three strafes in a row, then a four-missile salvo, then the pulse battery drop. The salvo is staggered by 0.15 s per missile so the four do not detonate each other on the pylon.
+
 ![The berserk salvo](images/06-berserk-salvo.png)
 *Berserk phase: four missiles in a staggered salvo, spaced so they do not hit each other.*
 
+Counter-attack missiles do no damage while the boss is berserk, so the second stage cannot be skipped with four consecutive shots; only the pulse wave hurts it.
+
 ![The pulse wave](images/07-pulse.png)
-*The pulse wave expands from the player and detonates every incoming missile.*
+*The pulse wave expands from the player, detonates every incoming missile it sweeps through, and is the only thing that damages the boss in this phase.*
+
+### Missiles, audio and URP
+
+The same prefab was being used for the missiles hanging on the aircraft, the dropped pickups and the player's reflected missiles, which meant the pylon missiles fell off at scene start. They are now three separate roles: a bare model for the pylons, a dynamic rigidbody for the pickup, and a launch-time assembly for the reflected missile. When the four pylon missiles are spent, all four are re-instantiated on their original hardpoints after a 0.8 s reload delay.
+
+The machine gun sound is one continuous clip per strafe rather than one shot per bullet, and the boss raises an explicit "firing stopped" event so the clip fades out instead of being cut.
+
+![Tracers during a strafe](images/02-strafe.png)
+*A burst in progress — short tracers from both muzzles walking up the locked line towards the player.*
+
+The boss, its scripts and prefabs now live in the team's Universal Render Pipeline project; built-in particle materials had to be rebuilt for URP.
 
 ## Problems faced
 
