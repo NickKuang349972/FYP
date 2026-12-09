@@ -14,6 +14,8 @@ The player controls a black hole that escapes from a containment laboratory, gro
 
 ## Development diary
 
+**Start here:** [Semester 1 summary](DevLog/2026-12-10-semester-1-summary.md) — what the group completed across the whole semester, in one page.
+
 | Entry | Date | Focus | Link |
 |---|---|---|---|
 | 01 | 2026-10-15 | Concept, references and proposal; project set-up | [Entry 1](DevLog/2026-10-15-entry-01.md) |
