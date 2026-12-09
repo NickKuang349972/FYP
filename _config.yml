@@ -1,6 +1,7 @@
 title: "Project Void: Breach — Development Diary"
 description: "06CIT4002 Final Year Project · Boss battle system and enemy AI"
-theme: jekyll-theme-minimal
+theme: jekyll-theme-cayman
+show_downloads: false
 
 # 只发布文档，不要把整个 Unity 工程也挂到网站上
 exclude:

@@ -16,8 +16,6 @@ The player controls a black hole that escapes from a containment laboratory, gro
 
 **Start here:** [Group progress report — Semester 1](DevLog/2026-12-10-group-report.md) — the combined progress reports of all group members.
 
-Also see the [Semester 1 summary](DevLog/2026-12-10-semester-1-summary.md) for a one-page overview of what the group completed.
-
 | Entry | Date | Focus | Link |
 |---|---|---|---|
 | 01 | 2026-10-15 | Concept, references and proposal; project set-up | [Entry 1](DevLog/2026-10-15-entry-01.md) |
