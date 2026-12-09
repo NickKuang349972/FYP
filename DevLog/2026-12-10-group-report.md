@@ -1,3 +1,8 @@
+---
+layout: default
+title: Group Progress Report — Semester 1
+---
+
 # Progress Report — Group
 
 **10 December 2026 · Project Void: Breach (黑洞：突破收容)**

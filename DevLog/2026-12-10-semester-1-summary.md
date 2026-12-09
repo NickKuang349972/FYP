@@ -1,3 +1,8 @@
+---
+layout: default
+title: Semester 1 Summary
+---
+
 # Semester 1 Summary
 
 **10 December 2026 · Project Void: Breach (黑洞：突破收容) · Group progress review**
