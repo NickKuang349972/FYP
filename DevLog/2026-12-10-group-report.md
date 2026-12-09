@@ -57,6 +57,43 @@ The room is meant to read as one sealed box: a single 12 × 16 m floor, walls on
 
 ---
 
+# Lin Siu Wai — Black hole mechanics
+
+## What I did
+
+During this period, I worked on the black hole effect. I made a visual hole that looks like a real opening in the floor, a physical hole that objects can really fall through, and a scoring and growth loop that connects them. I kept the visual hole and the physical hole as two separate systems, linked by one value: HoleController.WorldRadius. This way I can fix one side without breaking the other. I also set up the two-level Cinemachine camera rig: horizontal follow at 0.12 s, right-half drag yaw at 0.15, and dynamic FOV 20–80.
+
+![A hole in the floor viewed from above](images/lin-4.png)
+
+Stencil-based visual hole — I set up three Render Objects passes in URP. A mask disc 0.02 m above the floor writes Stencil=1 with ColorMask 0 and ZWrite On. The inner wall and bottom only draw where Stencil equals 1, with ZTest Always. A Falling Objects Pass redraws absorbed props inside the marked area and does not write depth. This removes the invisible cutting plane, so the player can see the shaft and the prop falling into it.
+
+![The shaft with a prop falling into it](images/lin-1.jpg)
+
+Dynamic physical hole and drop path — A PolygonCollider2D uses a fixed 8-point outer floor boundary and a 32-segment inner circle. The inner circle is recalculated from WorldRadius every frame, and CreateMesh(true, true) feeds a MeshCollider. If position or radius changes by less than 0.01, rebuild is skipped. When an object enters the trigger, HoleAbsorb calls Physics.IgnoreCollision on cached Floor colliders. KillZone at y ≈ −6 destroys and scores the object, so the fall is physical.
+
+![The hole from above with props around it](images/lin-3.png)
+
+Mass-driven growth and movement validation — Growth uses R = min(sqrt(R0² + 0.015·M), 2) with R0 = 0.5, and SmoothDamp over 0.3 s. Movement uses joystick direction rotated by camera yaw at speed 8. IsValid checks a downward ray to Floor, an OverlapSphere against Wall with 0.1 m margin, and 12 rim samples with maxHeightStep 0.3 m. X and Z are tested separately, so the hole slides along walls instead of sticking.
+
+![The hole after growth](images/lin-5.png)
+
+## Problems faced
+
+| Problem | Cause and fix |
+|---|---|
+| Props looked cut at the hole edge. | The mask wrote depth close to the floor, so the Falling Objects Pass failed the depth test; props underground were also unlit black. I set Depth Compare = Always and Write Depth off, and tested with a lit material. |
+
+![A prop cut at the hole edge](images/lin-2.jpg)
+
+## Next period
+
+- Attach Absorbable to scene props and set mass values instead of relying on Rigidbody.mass fallback.
+- Background Music — Added looping background music for Levels 1 and 2.
+- Black Hole Health Bar — Added a health bar for the black hole; it decreases when the black hole takes damage, allowing players to see how much "health" it has left.
+- Growth UI — Displays the current radius and the mass required for the next stage of growth on the screen, providing players with a clear, visual representation of the black hole's expansion.
+
+---
+
 # Kuang Tsz Hei — Boss battle system
 
 ## What I did
